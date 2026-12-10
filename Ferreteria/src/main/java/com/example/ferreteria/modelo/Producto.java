@@ -83,4 +83,6 @@ public abstract class Producto {
                 ", estado=" + estado +
                 '}';
     }
+
+    public abstract double calcularCostoProducto();
 }
