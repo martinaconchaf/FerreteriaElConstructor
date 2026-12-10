@@ -19,11 +19,11 @@ public class HerElectrica extends Producto {
         return potencia;
     }
 
-    public void setPotencia(int potencia) {
+    public void setPotencia(int potencia) throws IllegalAccessException {
         if (potencia < 100) {
-            throw new IllegalAccessException("La potencia debe ser mayor o igual a 100")
+            throw new IllegalAccessException("La potencia debe ser mayor o igual a 100");
         } else if (potencia > 300) {
-            throw new IllegalAccessException("La potencia debe ser menor o igual a 3000")
+            throw new IllegalAccessException("La potencia debe ser menor o igual a 3000");
         }
         this.potencia = potencia;
     }
@@ -32,11 +32,11 @@ public class HerElectrica extends Producto {
         return voltaje;
     }
 
-    public void setVoltaje(int voltaje) {
+    public void setVoltaje(int voltaje) throws IllegalAccessException {
         if (voltaje < 110) {
-            throw new IllegalAccessException("El voltaje debe ser mayor o igual a 110")
+            throw new IllegalAccessException("El voltaje debe ser mayor o igual a 110");
         } else if (voltaje > 220) {
-            throw new IllegalAccessException("El voltaje debe ser menor o igual a 220")
+            throw new IllegalAccessException("El voltaje debe ser menor o igual a 220");
         }
         this.voltaje = voltaje;
     }
