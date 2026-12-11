@@ -1,6 +1,6 @@
 package com.example.ferreteria.modelo;
 
-public abstract class Producto {
+public abstract class Producto implements IInventariable{
 
     private String codigo;
     private String nombre;
@@ -85,4 +85,32 @@ public abstract class Producto {
     }
 
     public abstract double calcularCostoProducto();
+
+    public int validarCantidadPositiva(int cantidad) throws IllegalAccessException {
+        if (cantidad <= 0){
+            throw new IllegalAccessException("La cantidad no puede ser menor a 0");
+        }
+        return cantidad;
+    }
+
+    @Override
+    public void aumentarStock(int cantidad) throws IllegalAccessException {
+        validarCantidadPositiva(cantidad);
+        this.stock += cantidad;
+    }
+
+    @Override
+    public void disminuirStock(int cantidad) throws IllegalAccessException {
+        validarCantidadPositiva(cantidad);
+        if (!hayStockSuficiente(cantidad)){
+            throw new IllegalArgumentException("Stock insuficiente para disminuir");
+        }
+        this.stock -= cantidad;
+    }
+
+    @Override
+    public boolean hayStockSuficiente(int cantidad) throws IllegalAccessException {
+        validarCantidadPositiva(cantidad);
+        return this.stock >= cantidad;
+    }
 }
