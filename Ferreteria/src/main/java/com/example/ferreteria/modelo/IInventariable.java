@@ -2,16 +2,10 @@ package com.example.ferreteria.modelo;
 
 public interface IInventariable {
 
-    int aumentarStock();
+    void aumentarStock(int cantidad);
 
-    void setAumentarStock(int aumentarStock);
+    void disminuirStock(int cantidad);
 
-    int disminuirStock();
-
-    void setDisminuirStock(int disminuirStock);
-
-    int hayStockSuficiente();
-
-    void setHayStockSuficiente(int hayStockSuficiente);
+    boolean hayStockSuficiente(int cantidad);
 
 }
