@@ -1,19 +1,33 @@
 package com.example.ferreteria.modelo;
 
-public abstract class Producto implements IInventariable{
+import java.util.regex.Pattern;
+
+public abstract class Producto implements IInventariable {
+
+    private static final Pattern PATRON_CODIGO = Pattern.compile("^FER-[A-Z]{3}-\\d{4}$");
 
     private String codigo;
     private String nombre;
     private String marca;
     private double precioCompra;
     private int stock;
-    private boolean estado;
+    private EstadoProducto estado;
     private Proveedor proveedor;
 
     protected Producto() {
     }
 
-    public Producto(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, Proveedor proveedor) {
+    /**
+     * Constructor para productos nuevos: inicia siempre en estado Registrado.
+     */
+    public Producto(String codigo, String nombre, String marca, double precioCompra, int stock, Proveedor proveedor) {
+        this(codigo, nombre, marca, precioCompra, stock, EstadoProducto.REGISTRADO, proveedor);
+    }
+
+    /**
+     * Constructor completo (útil al reconstruir desde la base de datos o editar).
+     */
+    public Producto(String codigo, String nombre, String marca, double precioCompra, int stock, EstadoProducto estado, Proveedor proveedor) {
         setCodigo(codigo);
         setNombre(nombre);
         setMarca(marca);
@@ -23,16 +37,24 @@ public abstract class Producto implements IInventariable{
         setProveedor(proveedor);
     }
 
-    public String getCodigo() {return codigo;}
+    public String getCodigo() {
+        return codigo;
+    }
 
     public void setCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El código no puede estar vacío.");
         }
-        this.codigo = codigo.trim();
+        String limpio = codigo.trim().toUpperCase();
+        if (!PATRON_CODIGO.matcher(limpio).matches()) {
+            throw new IllegalArgumentException("El código debe tener el formato FER-TTT-0000 (ej. FER-HEE-0001).");
+        }
+        this.codigo = limpio;
     }
 
-    public String getNombre() {return nombre;}
+    public String getNombre() {
+        return nombre;
+    }
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.isBlank()) {
@@ -41,7 +63,9 @@ public abstract class Producto implements IInventariable{
         this.nombre = nombre.trim();
     }
 
-    public String getMarca() {return marca;}
+    public String getMarca() {
+        return marca;
+    }
 
     public void setMarca(String marca) {
         if (marca == null || marca.isBlank()) {
@@ -50,16 +74,20 @@ public abstract class Producto implements IInventariable{
         this.marca = marca.trim();
     }
 
-    public double getPrecioCompra() {return precioCompra;}
+    public double getPrecioCompra() {
+        return precioCompra;
+    }
 
-    public void setPrecioCompra(double precioCompra){
+    public void setPrecioCompra(double precioCompra) {
         if (precioCompra <= 0) {
-            throw new IllegalArgumentException("El precio debe ser mayor que cero.");
+            throw new IllegalArgumentException("El precio de compra debe ser mayor que cero.");
         }
         this.precioCompra = precioCompra;
     }
 
-    public int getStock() {return stock;}
+    public int getStock() {
+        return stock;
+    }
 
     public void setStock(int stock) {
         if (stock < 0 || stock > 10000) {
@@ -68,9 +96,14 @@ public abstract class Producto implements IInventariable{
         this.stock = stock;
     }
 
-    public boolean isEstado() {return estado;}
+    public EstadoProducto getEstado() {
+        return estado;
+    }
 
-    public void setEstado(boolean estado) {
+    public void setEstado(EstadoProducto estado) {
+        if (estado == null) {
+            throw new IllegalArgumentException("El estado no puede ser nulo.");
+        }
         this.estado = estado;
     }
 
@@ -97,10 +130,10 @@ public abstract class Producto implements IInventariable{
                 '}';
     }
 
-    public abstract double calcularCostoProducto();
+    public abstract double calcularPrecioVenta();
 
     public int validarCantidadPositiva(int cantidad) throws IllegalAccessException {
-        if (cantidad <= 0){
+        if (cantidad <= 0) {
             throw new IllegalAccessException("La cantidad no puede ser menor a 0");
         }
         return cantidad;
@@ -109,13 +142,13 @@ public abstract class Producto implements IInventariable{
     @Override
     public void aumentarStock(int cantidad) throws IllegalAccessException {
         validarCantidadPositiva(cantidad);
-        this.stock += cantidad;
+        setStock(this.stock + cantidad);
     }
 
     @Override
     public void disminuirStock(int cantidad) throws IllegalAccessException {
         validarCantidadPositiva(cantidad);
-        if (!hayStockSuficiente(cantidad)){
+        if (!hayStockSuficiente(cantidad)) {
             throw new IllegalArgumentException("Stock insuficiente para disminuir");
         }
         this.stock -= cantidad;

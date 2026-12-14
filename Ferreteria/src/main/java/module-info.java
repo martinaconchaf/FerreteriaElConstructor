@@ -1,6 +1,7 @@
 module com.example.ferreteria {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens com.example.ferreteria to javafx.fxml;

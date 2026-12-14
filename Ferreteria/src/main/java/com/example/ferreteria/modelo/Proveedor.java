@@ -1,15 +1,15 @@
 package com.example.ferreteria.modelo;
 
+import java.util.Objects;
+
 public class Proveedor {
+
     private int numRut;
     private char dvRut;
     private String nombreRazonSocial;
     private int telefono;
     private String correo;
     private String direccion;
-
-    public Proveedor() {
-    }
 
     public Proveedor(int numRut, char dvRut, String nombreRazonSocial, int telefono, String correo, String direccion) {
         setNumRut(numRut);
@@ -25,8 +25,8 @@ public class Proveedor {
     }
 
     public void setNumRut(int numRut) {
-        if (numRut < 1_000_000 || numRut > 99_999_999) {
-            throw new IllegalArgumentException("El RUT debe contener entre 7 y 8 dígitos.");
+        if (numRut < 1000000 || numRut > 99999999) {
+            throw new IllegalArgumentException("El número de RUT debe estar entre 1.000.000 y 99.999.999.");
         }
         this.numRut = numRut;
     }
@@ -36,11 +36,11 @@ public class Proveedor {
     }
 
     public void setDvRut(char dvRut) {
-        char dvUpper = Character.toUpperCase(dvRut);
-        if (Character.isWhitespace(dvUpper) || (!Character.isDigit(dvUpper) && dvUpper != 'K')) {
+        char dv = Character.toUpperCase(dvRut);
+        if (!Character.isDigit(dv) && dv != 'K') {
             throw new IllegalArgumentException("El dígito verificador debe ser un número o 'K'.");
         }
-        this.dvRut = dvUpper;
+        this.dvRut = dv;
     }
 
     public String getNombreRazonSocial() {
@@ -59,8 +59,8 @@ public class Proveedor {
     }
 
     public void setTelefono(int telefono) {
-        if (telefono < 100_000_000 || telefono > 999_999_999) {
-            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos.");
+        if (telefono < 100000000 || telefono > 999999999) {
+            throw new IllegalArgumentException("El teléfono debe tener 9 dígitos (ej. 987654321).");
         }
         this.telefono = telefono;
     }
@@ -70,8 +70,8 @@ public class Proveedor {
     }
 
     public void setCorreo(String correo) {
-        if (correo == null || correo.isBlank()) {
-            throw new IllegalArgumentException("El correo no puede estar vacío.");
+        if (correo == null || correo.isBlank() || !correo.contains("@")) {
+            throw new IllegalArgumentException("Ingresa un correo electrónico válido.");
         }
         this.correo = correo.trim();
     }
@@ -85,5 +85,26 @@ public class Proveedor {
             throw new IllegalArgumentException("La dirección no puede estar vacía.");
         }
         this.direccion = direccion.trim();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Proveedor that)) {
+            return false;
+        }
+        return numRut == that.numRut && dvRut == that.dvRut;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(numRut, dvRut);
+    }
+
+    @Override
+    public String toString() {
+        return nombreRazonSocial + " (" + numRut + "-" + dvRut + ")";
     }
 }

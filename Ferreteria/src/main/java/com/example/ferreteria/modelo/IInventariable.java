@@ -7,5 +7,4 @@ public interface IInventariable {
     void disminuirStock(int cantidad) throws IllegalAccessException;
 
     boolean hayStockSuficiente(int cantidad) throws IllegalAccessException;
-
 }

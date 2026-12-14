@@ -1,43 +1,56 @@
 package com.example.ferreteria.modelo;
 
-public class MtConstru extends Producto{
+import java.util.Set;
+
+public class MtConstru extends Producto {
 
     public static final String TIPO = "Material de construcción";
-    private static final double COSTO_BASE = 5000;
-    private static final double RECARGO = 0.20;
+    private static final double RECARGO_VENTA = 1.20;
+    private static final Set<String> UNIDADES_VALIDAS = Set.of("unidad", "metro", "kilo", "saco");
 
     private String unidad;
     private double peso;
 
+    public MtConstru(String codigo, String nombre, String marca, double precioCompra, int stock, Proveedor proveedor, String unidad, double peso) {
+        super(codigo, nombre, marca, precioCompra, stock, proveedor);
+        setUnidad(unidad);
+        setPeso(peso);
+    }
 
-    public MtConstru(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, Proveedor proveedor, String unidad, Double peso) {
+    public MtConstru(String codigo, String nombre, String marca, double precioCompra, int stock, EstadoProducto estado, Proveedor proveedor, String unidad, double peso) {
         super(codigo, nombre, marca, precioCompra, stock, estado, proveedor);
         setUnidad(unidad);
         setPeso(peso);
     }
 
-    public String getUnidad() {return unidad;}
+    public String getUnidad() {
+        return unidad;
+    }
 
     public void setUnidad(String unidad) {
         if (unidad == null || unidad.isBlank()) {
             throw new IllegalArgumentException("El tipo de unidad no puede estar vacío.");
         }
-        this.unidad = unidad;
+        String limpio = unidad.trim();
+        if (!UNIDADES_VALIDAS.contains(limpio.toLowerCase())) {
+            throw new IllegalArgumentException("La unidad debe ser: unidad, metro, kilo o saco.");
+        }
+        this.unidad = limpio;
     }
 
-    public Double getPeso() {return peso;}
+    public double getPeso() {
+        return peso;
+    }
 
-    public void setPeso(Double peso) {
-        if (peso < 0 || peso > 50) {
-            throw new IllegalArgumentException("El stock debe estar en el rango entre 0 y 50kg.");
+    public void setPeso(double peso) {
+        if (peso < 1 || peso > 50) {
+            throw new IllegalArgumentException("El peso debe estar entre 1 y 50 kg.");
         }
         this.peso = peso;
     }
 
     @Override
-    public double calcularCostoProducto() {
-        double costo = COSTO_BASE;
-        costo += COSTO_BASE * RECARGO;
-        return costo;
+    public double calcularPrecioVenta() {
+        return getPrecioCompra() * RECARGO_VENTA;
     }
 }
