@@ -73,7 +73,12 @@ public class MainController {
                 HerManual.TIPO,
                 MtConstru.TIPO
         ));
-        cbTipo.valueProperty().addListener((obs, anterior, actual) -> actualizarCamposPorTipo());
+        cbTipo.valueProperty().addListener((obs, anterior, actual) -> {
+            actualizarCamposPorTipo();
+            if (enEdicion == null) {
+                generarCodigoAutomatico();
+            }
+        });
 
         if (cbEstado != null) {
             cbEstado.setItems(FXCollections.observableArrayList(EstadoProducto.values()));
@@ -235,6 +240,48 @@ public class MainController {
     }
 
     // ---------------------------------------------------------------- apoyo
+
+    private void generarCodigoAutomatico() {
+        String tipo = cbTipo.getValue();
+        if (tipo == null) {
+            txtCodigo.clear();
+            return;
+        }
+
+        String prefijo = obtenerPrefijoTipo(tipo);
+        int maxCorrelativo = 0;
+
+        if (dao != null) {
+            try {
+                for (Producto p : dao.obtenerTodos()) {
+                    String cod = p.getCodigo();
+                    if (cod != null && cod.startsWith(prefijo + "-")) {
+                        String parteNum = cod.substring((prefijo + "-").length());
+                        if (parteNum.matches("\\d{4}")) {
+                            int num = Integer.parseInt(parteNum);
+                            if (num > maxCorrelativo) {
+                                maxCorrelativo = num;
+                            }
+                        }
+                    }
+                }
+            } catch (PersistenciaException e) {
+                mostrarError("No se pudo calcular el correlativo automático: " + e.getMessage());
+            }
+        }
+
+        int siguiente = maxCorrelativo + 1;
+        txtCodigo.setText(String.format("%s-%04d", prefijo, siguiente));
+    }
+
+    private String obtenerPrefijoTipo(String tipo) {
+        if (HerElectrica.TIPO.equals(tipo)) {
+            return "FER-HEE";
+        } else if (HerManual.TIPO.equals(tipo)) {
+            return "FER-HEM";
+        }
+        return "FER-MTC";
+    }
 
     private void ajustarStockSeleccionado(boolean aumentar) {
         if (!hayDao()) {
@@ -463,6 +510,8 @@ public class MainController {
         boolean esElectrica = HerElectrica.TIPO.equals(cbTipo.getValue());
         boolean esManual = HerManual.TIPO.equals(cbTipo.getValue());
         boolean esConstru = MtConstru.TIPO.equals(cbTipo.getValue());
+
+        txtCodigo.setDisable(enEdicion != null || cbTipo.getValue() != null);
 
         txtPotencia.setDisable(!esElectrica);
         txtVoltaje.setDisable(!esElectrica);
