@@ -24,16 +24,17 @@ CREATE TABLE proveedor (
 );
 
 -- id_tipo: 1 = HerElectrica, 2 = HerManual, 3 = MtConstru
+-- estado: REGISTRADO, DISPONIBLE, SUSPENDIDO, DESCONTINUADO
 CREATE TABLE producto (
                           id             INT            NOT NULL AUTO_INCREMENT,
                           id_tipo        INT            NOT NULL,
                           id_proveedor   INT            NOT NULL,
-                          codigo         VARCHAR(50)    NOT NULL,
+                          codigo         VARCHAR(20)    NOT NULL,
                           nombre         VARCHAR(100)   NOT NULL,
                           marca          VARCHAR(80)    NOT NULL,
                           precio_compra  DECIMAL(12,2)  NOT NULL,
                           stock          INT            NOT NULL DEFAULT 0,
-                          estado         BOOLEAN        NOT NULL DEFAULT TRUE,
+                          estado         VARCHAR(20)    NOT NULL DEFAULT 'REGISTRADO',
                           potencia       INT            NULL,
                           voltaje        INT            NULL,
                           fabricacion    VARCHAR(80)    NULL,
@@ -44,11 +45,13 @@ CREATE TABLE producto (
                           CONSTRAINT uq_producto_codigo UNIQUE (codigo),
                           CONSTRAINT fk_producto_tipo FOREIGN KEY (id_tipo) REFERENCES tipo_producto (id_tipo),
                           CONSTRAINT fk_producto_proveedor FOREIGN KEY (id_proveedor) REFERENCES proveedor (id),
+                          CONSTRAINT ck_producto_codigo_formato CHECK (codigo REGEXP '^FER-[A-Z]{3}-[0-9]{4}$'),
                           CONSTRAINT ck_producto_precio CHECK (precio_compra > 0),
                           CONSTRAINT ck_producto_stock CHECK (stock BETWEEN 0 AND 10000),
-                          CONSTRAINT ck_producto_potencia CHECK (potencia IS NULL OR (potencia >= 100 AND potencia <= 300)),
-                          CONSTRAINT ck_producto_voltaje CHECK (voltaje IS NULL OR (voltaje >= 110 AND voltaje <= 220)),
-                          CONSTRAINT ck_producto_peso CHECK (peso IS NULL OR (peso >= 0 AND peso <= 50))
+                          CONSTRAINT ck_producto_estado CHECK (estado IN ('REGISTRADO', 'DISPONIBLE', 'SUSPENDIDO', 'DESCONTINUADO')),
+                          CONSTRAINT ck_producto_potencia CHECK (potencia IS NULL OR (potencia BETWEEN 100 AND 3000)),
+                          CONSTRAINT ck_producto_voltaje CHECK (voltaje IS NULL OR (voltaje IN (110, 220))),
+                          CONSTRAINT ck_producto_peso CHECK (peso IS NULL OR (peso BETWEEN 1 AND 50))
 );
 
 INSERT INTO tipo_producto (id_tipo, descripcion) VALUES
@@ -56,14 +59,14 @@ INSERT INTO tipo_producto (id_tipo, descripcion) VALUES
                                                      (2, 'Herramienta manual'),
                                                      (3, 'Material de construcción');
 
-INSERT INTO proveedor (rut, nombre_razon_social, telefono, correo_electronico, direccion)
-VALUES ('76.123.456-7', 'Distribuidora Ferretera Sur SpA', '+56 9 8765 4321', 'contacto@ferreterasur.cl', 'Av. Concha y Toro 1234, Puente Alto');
+INSERT INTO proveedor (num_rut, dv_rut, nombre_razon_social, telefono, correo, direccion)
+VALUES (76123456, '7', 'Distribuidora Ferretera Sur SpA', 987654321, 'contacto@ferreterasur.cl', 'Av. Concha y Toro 1234, Puente Alto');
 
 INSERT INTO producto (
     id_tipo, id_proveedor, codigo, nombre, marca, precio_compra, stock, estado,
     potencia, voltaje, fabricacion, mango, unidad, peso
 )
 VALUES
-    (1, 1, 'HE-001', 'Taladro Percutor', 'Bosch', 85000.00, 10, TRUE, 250, 220, NULL, NULL, NULL, NULL),
-    (2, 1, 'HM-001', 'Martillo Carpintero', 'Stanley', 12000.00, 25, TRUE, NULL, NULL, 'Acero forjado', 'Fibra de vidrio', NULL, NULL),
-    (3, 1, 'MC-001', 'Cemento Especial', 'Polpaico', 6500.00, 80, TRUE, NULL, NULL, NULL, NULL, 'Saco', 25.00);
+    (1, 1, 'FER-HEE-0001', 'Taladro Percutor', 'Bosch', 85000.00, 10, 'REGISTRADO', 800, 220, NULL, NULL, NULL, NULL),
+    (2, 1, 'FER-HMA-0002', 'Martillo Carpintero', 'Stanley', 12000.00, 25, 'DISPONIBLE', NULL, NULL, 'Acero', 'Madera', NULL, NULL),
+    (3, 1, 'FER-MCO-0003', 'Cemento Especial', 'Polpaico', 6500.00, 80, 'SUSPENDIDO', NULL, NULL, NULL, NULL, 'Saco', 25.00);
