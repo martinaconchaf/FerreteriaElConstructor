@@ -20,6 +20,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.MouseButton;
 import javafx.util.StringConverter;
 
 import java.util.List;
@@ -336,7 +337,27 @@ public class MainController {
         }
 
         tabla.setRowFactory(tv -> new TableRow<>() {
+            private boolean estabaSeleccionadaAlPresionar;
+
             {
+                setOnMousePressed(event -> {
+                    if (event.getButton() == MouseButton.PRIMARY && !isEmpty()) {
+                        estabaSeleccionadaAlPresionar = isSelected();
+                    } else {
+                        estabaSeleccionadaAlPresionar = false;
+                    }
+                });
+
+                setOnMouseClicked(event -> {
+                    if (event.getButton() == MouseButton.PRIMARY && !isEmpty()) {
+                        if (estabaSeleccionadaAlPresionar && isSelected()) {
+                            tv.getSelectionModel().clearSelection(getIndex());
+                            event.consume();
+                        }
+                    }
+                    estabaSeleccionadaAlPresionar = false;
+                });
+
                 selectedProperty().addListener((obs, oldVal, newVal) -> aplicarEstiloFila(getItem(), isEmpty()));
                 itemProperty().addListener((obs, oldItem, newItem) -> aplicarEstiloFila(newItem, isEmpty()));
                 emptyProperty().addListener((obs, wasEmpty, isNowEmpty) -> aplicarEstiloFila(getItem(), isNowEmpty));
