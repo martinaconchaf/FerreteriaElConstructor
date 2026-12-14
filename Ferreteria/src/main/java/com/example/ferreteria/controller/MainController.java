@@ -278,9 +278,9 @@ public class MainController {
         if (HerElectrica.TIPO.equals(tipo)) {
             return "FER-HEE";
         } else if (HerManual.TIPO.equals(tipo)) {
-            return "FER-HEM";
+            return "FER-HMA";
         }
-        return "FER-MTC";
+        return "FER-MCO";
     }
 
     private void ajustarStockSeleccionado(boolean aumentar) {
