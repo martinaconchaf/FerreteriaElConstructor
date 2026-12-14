@@ -5,4 +5,6 @@ module com.example.ferreteria {
 
     opens com.example.ferreteria to javafx.fxml;
     exports com.example.ferreteria;
+    exports com.example.ferreteria.controller;
+    opens com.example.ferreteria.controller to javafx.fxml;
 }

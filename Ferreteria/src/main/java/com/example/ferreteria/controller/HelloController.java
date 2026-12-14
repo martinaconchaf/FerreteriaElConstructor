@@ -1,4 +1,4 @@
-package com.example.ferreteria;
+package com.example.ferreteria.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
