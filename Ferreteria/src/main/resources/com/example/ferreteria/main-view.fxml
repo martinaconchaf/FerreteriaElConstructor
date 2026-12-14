@@ -98,7 +98,8 @@
           <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="Unidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtUnidad" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <ComboBox fx:id="cbUnidad" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <Label text="Peso (kg)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
         <TextField fx:id="txtPeso" GridPane.rowIndex="1" GridPane.columnIndex="1"/>

@@ -45,7 +45,7 @@ public class MainController {
     @FXML private TextField txtVoltaje;
     @FXML private ComboBox<String> cbFabricacion;
     @FXML private ComboBox<String> cbMango;
-    @FXML private TextField txtUnidad;
+    @FXML private ComboBox<String> cbUnidad;
     @FXML private TextField txtPeso;
 
     @FXML private Button btnRegistrar;
@@ -88,6 +88,12 @@ public class MainController {
                 "Madera",
                 "Goma",
                 "Plástico"
+        ));
+        cbUnidad.setItems(FXCollections.observableArrayList(
+                "Saco",
+                "Unidad",
+                "Metro",
+                "Caja"
         ));
 
         configurarComboProveedor();
@@ -179,7 +185,7 @@ public class MainController {
             cbFabricacion.setValue(hm.getFabricacion());
             cbMango.setValue(hm.getMango());
         } else if (seleccionado instanceof MtConstru mc) {
-            txtUnidad.setText(mc.getUnidad());
+            cbUnidad.setValue(mc.getUnidad());
             txtPeso.setText(String.valueOf(mc.getPeso()));
         }
 
@@ -429,7 +435,10 @@ public class MainController {
             }
             return new HerManual(codigo, nombre, marca, precioCompra, stock, estado, proveedor, fabricacion, mango);
         }
-        String unidad = txtUnidad.getText();
+        String unidad = cbUnidad.getValue();
+        if (unidad == null || unidad.isBlank()) {
+            throw new IllegalArgumentException("Selecciona la unidad.");
+        }
         double peso = leerDecimal(txtPeso.getText(), "Peso: debe ser un número.");
         return new MtConstru(codigo, nombre, marca, precioCompra, stock, estado, proveedor, unidad, peso);
     }
@@ -461,7 +470,7 @@ public class MainController {
         cbFabricacion.setDisable(!esManual);
         cbMango.setDisable(!esManual);
 
-        txtUnidad.setDisable(!esConstru);
+        cbUnidad.setDisable(!esConstru);
         txtPeso.setDisable(!esConstru);
     }
 
@@ -487,7 +496,7 @@ public class MainController {
         txtVoltaje.clear();
         cbFabricacion.setValue(null);
         cbMango.setValue(null);
-        txtUnidad.clear();
+        cbUnidad.setValue(null);
         txtPeso.clear();
         btnRegistrar.setText("Registrar");
         btnCancelar.setDisable(true);
