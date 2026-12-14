@@ -337,25 +337,25 @@ public class MainController {
         }
 
         tabla.setRowFactory(tv -> new TableRow<>() {
-            private boolean estabaSeleccionadaAlPresionar;
+            private boolean yaEstabaSeleccionada;
 
             {
-                setOnMousePressed(event -> {
+                addEventFilter(javafx.scene.input.MouseEvent.MOUSE_PRESSED, event -> {
                     if (event.getButton() == MouseButton.PRIMARY && !isEmpty()) {
-                        estabaSeleccionadaAlPresionar = isSelected();
+                        yaEstabaSeleccionada = isSelected();
                     } else {
-                        estabaSeleccionadaAlPresionar = false;
+                        yaEstabaSeleccionada = false;
                     }
                 });
 
                 setOnMouseClicked(event -> {
                     if (event.getButton() == MouseButton.PRIMARY && !isEmpty()) {
-                        if (estabaSeleccionadaAlPresionar && isSelected()) {
+                        if (yaEstabaSeleccionada && isSelected()) {
                             tv.getSelectionModel().clearSelection(getIndex());
                             event.consume();
                         }
                     }
-                    estabaSeleccionadaAlPresionar = false;
+                    yaEstabaSeleccionada = false;
                 });
 
                 selectedProperty().addListener((obs, oldVal, newVal) -> aplicarEstiloFila(getItem(), isEmpty()));
