@@ -25,8 +25,8 @@ public class Proveedor {
     }
 
     public void setNumRut(int numRut) {
-        if (numRut != 8 || numRut != 7){
-            throw new IllegalArgumentException("El rut debe contener entre 7 u 8 dígitos.");
+        if (numRut < 1_000_000 || numRut > 99_999_999) {
+            throw new IllegalArgumentException("El RUT debe contener entre 7 y 8 dígitos.");
         }
         this.numRut = numRut;
     }
@@ -36,10 +36,11 @@ public class Proveedor {
     }
 
     public void setDvRut(char dvRut) {
-        if (Character.isWhitespace(dvRut)) {
-            throw new IllegalArgumentException("El dígito verificador no puede estar vacío.");
+        char dvUpper = Character.toUpperCase(dvRut);
+        if (Character.isWhitespace(dvUpper) || (!Character.isDigit(dvUpper) && dvUpper != 'K')) {
+            throw new IllegalArgumentException("El dígito verificador debe ser un número o 'K'.");
         }
-        this.dvRut = dvRut;
+        this.dvRut = dvUpper;
     }
 
     public String getNombreRazonSocial() {
@@ -47,10 +48,10 @@ public class Proveedor {
     }
 
     public void setNombreRazonSocial(String nombreRazonSocial) {
-        if (nombreRazonSocial.isBlank()){
+        if (nombreRazonSocial == null || nombreRazonSocial.isBlank()) {
             throw new IllegalArgumentException("El nombre o razón social no puede estar vacío.");
         }
-        this.nombreRazonSocial = nombreRazonSocial;
+        this.nombreRazonSocial = nombreRazonSocial.trim();
     }
 
     public int getTelefono() {
@@ -58,7 +59,7 @@ public class Proveedor {
     }
 
     public void setTelefono(int telefono) {
-        if (telefono != 9){
+        if (telefono < 100_000_000 || telefono > 999_999_999) {
             throw new IllegalArgumentException("El teléfono debe tener 9 dígitos.");
         }
         this.telefono = telefono;
@@ -69,10 +70,10 @@ public class Proveedor {
     }
 
     public void setCorreo(String correo) {
-        if (correo.isBlank()){
+        if (correo == null || correo.isBlank()) {
             throw new IllegalArgumentException("El correo no puede estar vacío.");
         }
-        this.correo = correo;
+        this.correo = correo.trim();
     }
 
     public String getDireccion() {
@@ -80,9 +81,9 @@ public class Proveedor {
     }
 
     public void setDireccion(String direccion) {
-        if (direccion.isBlank()){
+        if (direccion == null || direccion.isBlank()) {
             throw new IllegalArgumentException("La dirección no puede estar vacía.");
         }
-        this.direccion = direccion;
+        this.direccion = direccion.trim();
     }
 }
