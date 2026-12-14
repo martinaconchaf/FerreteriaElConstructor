@@ -9,10 +9,10 @@ public class HerElectrica extends Producto {
     private int potencia;
     private int voltaje;
 
-    public HerElectrica(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, int potencia, int voltaje) {
-        super(codigo, nombre, marca, precioCompra, stock, estado);
-        this.potencia = potencia;
-        this.voltaje = voltaje;
+    public HerElectrica(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, Proveedor proveedor, int potencia, int voltaje) throws IllegalAccessException {
+        super(codigo, nombre, marca, precioCompra, stock, estado, proveedor);
+        setPotencia(potencia);
+        setVoltaje(voltaje);
     }
 
     public int getPotencia() {

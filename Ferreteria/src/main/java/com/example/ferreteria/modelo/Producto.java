@@ -8,17 +8,19 @@ public abstract class Producto implements IInventariable{
     private double precioCompra;
     private int stock;
     private boolean estado;
+    private Proveedor proveedor;
 
     protected Producto() {
     }
 
-    protected Producto(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado) {
+    public Producto(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, Proveedor proveedor) {
         setCodigo(codigo);
         setNombre(nombre);
         setMarca(marca);
         setPrecioCompra(precioCompra);
         setStock(stock);
         setEstado(estado);
+        setProveedor(proveedor);
     }
 
     public String getCodigo() {return codigo;}
@@ -70,6 +72,17 @@ public abstract class Producto implements IInventariable{
 
     public void setEstado(boolean estado) {
         this.estado = estado;
+    }
+
+    public Proveedor getProveedor() {
+        return proveedor;
+    }
+
+    public void setProveedor(Proveedor proveedor) {
+        if (proveedor == null) {
+            throw new NullPointerException("El producto debe tener un proveedor asociado.");
+        }
+        this.proveedor = proveedor;
     }
 
     @Override

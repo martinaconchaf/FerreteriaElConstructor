@@ -10,10 +10,10 @@ public class MtConstru extends Producto{
     private double peso;
 
 
-    public MtConstru(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, String unidad, Double peso) {
-        super(codigo, nombre, marca, precioCompra, stock, estado);
-        this.unidad = unidad;
-        this.peso = peso;
+    public MtConstru(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, Proveedor proveedor, String unidad, Double peso) {
+        super(codigo, nombre, marca, precioCompra, stock, estado, proveedor);
+        setUnidad(unidad);
+        setPeso(peso);
     }
 
     public String getUnidad() {return unidad;}

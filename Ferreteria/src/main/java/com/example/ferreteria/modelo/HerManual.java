@@ -9,10 +9,10 @@ public class HerManual extends Producto{
     private String fabricacion;
     private String mango;
 
-    public HerManual(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, String fabricacion, String mango) {
-        super(codigo, nombre, marca, precioCompra, stock, estado);
-        this.fabricacion = fabricacion;
-        this.mango = mango;
+    public HerManual(String codigo, String nombre, String marca, double precioCompra, int stock, boolean estado, Proveedor proveedor, String fabricacion, String mango) {
+        super(codigo, nombre, marca, precioCompra, stock, estado, proveedor);
+        setFabricacion(fabricacion);
+        setMango(mango);
     }
 
     public String getMango() {return mango;}
