@@ -43,8 +43,8 @@ public class MainController {
 
     @FXML private TextField txtPotencia;
     @FXML private TextField txtVoltaje;
-    @FXML private TextField txtFabricacion;
-    @FXML private TextField txtMango;
+    @FXML private ComboBox<String> cbFabricacion;
+    @FXML private ComboBox<String> cbMango;
     @FXML private TextField txtUnidad;
     @FXML private TextField txtPeso;
 
@@ -78,6 +78,17 @@ public class MainController {
         if (cbEstado != null) {
             cbEstado.setItems(FXCollections.observableArrayList(EstadoProducto.values()));
         }
+
+        cbFabricacion.setItems(FXCollections.observableArrayList(
+                "Acero",
+                "Aluminio",
+                "Plástico"
+        ));
+        cbMango.setItems(FXCollections.observableArrayList(
+                "Madera",
+                "Goma",
+                "Plástico"
+        ));
 
         configurarComboProveedor();
         cargarProveedores();
@@ -165,8 +176,8 @@ public class MainController {
             txtPotencia.setText(String.valueOf(he.getPotencia()));
             txtVoltaje.setText(String.valueOf(he.getVoltaje()));
         } else if (seleccionado instanceof HerManual hm) {
-            txtFabricacion.setText(hm.getFabricacion());
-            txtMango.setText(hm.getMango());
+            cbFabricacion.setValue(hm.getFabricacion());
+            cbMango.setValue(hm.getMango());
         } else if (seleccionado instanceof MtConstru mc) {
             txtUnidad.setText(mc.getUnidad());
             txtPeso.setText(String.valueOf(mc.getPeso()));
@@ -309,8 +320,6 @@ public class MainController {
         });
     }
 
-
-
     private void configurarComboProveedor() {
         cbProveedor.setConverter(new StringConverter<>() {
             @Override
@@ -410,7 +419,15 @@ public class MainController {
             int voltaje = leerEntero(txtVoltaje.getText(), "Voltaje: debe ser un número entero.");
             return new HerElectrica(codigo, nombre, marca, precioCompra, stock, estado, proveedor, potencia, voltaje);
         } else if (HerManual.TIPO.equals(tipo)) {
-            return new HerManual(codigo, nombre, marca, precioCompra, stock, estado, proveedor, txtFabricacion.getText(), txtMango.getText());
+            String fabricacion = cbFabricacion.getValue();
+            String mango = cbMango.getValue();
+            if (fabricacion == null || fabricacion.isBlank()) {
+                throw new IllegalArgumentException("Selecciona la fabricación.");
+            }
+            if (mango == null || mango.isBlank()) {
+                throw new IllegalArgumentException("Selecciona el mango.");
+            }
+            return new HerManual(codigo, nombre, marca, precioCompra, stock, estado, proveedor, fabricacion, mango);
         }
         String unidad = txtUnidad.getText();
         double peso = leerDecimal(txtPeso.getText(), "Peso: debe ser un número.");
@@ -441,8 +458,8 @@ public class MainController {
         txtPotencia.setDisable(!esElectrica);
         txtVoltaje.setDisable(!esElectrica);
 
-        txtFabricacion.setDisable(!esManual);
-        txtMango.setDisable(!esManual);
+        cbFabricacion.setDisable(!esManual);
+        cbMango.setDisable(!esManual);
 
         txtUnidad.setDisable(!esConstru);
         txtPeso.setDisable(!esConstru);
@@ -468,8 +485,8 @@ public class MainController {
         }
         txtPotencia.clear();
         txtVoltaje.clear();
-        txtFabricacion.clear();
-        txtMango.clear();
+        cbFabricacion.setValue(null);
+        cbMango.setValue(null);
         txtUnidad.clear();
         txtPeso.clear();
         btnRegistrar.setText("Registrar");

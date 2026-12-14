@@ -82,10 +82,12 @@
           <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
         <Label text="Fabricación" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtFabricacion" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <ComboBox fx:id="cbFabricacion" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <Label text="Mango" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <TextField fx:id="txtMango" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <ComboBox fx:id="cbMango" promptText="Seleccione" maxWidth="Infinity"
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
       </GridPane>
 
       <Separator/>
