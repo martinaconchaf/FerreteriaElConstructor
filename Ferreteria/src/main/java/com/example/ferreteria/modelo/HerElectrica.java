@@ -22,7 +22,7 @@ public class HerElectrica extends Producto {
     public void setPotencia(int potencia) throws IllegalAccessException {
         if (potencia < 100) {
             throw new IllegalAccessException("La potencia debe ser mayor o igual a 100");
-        } else if (potencia > 300) {
+        } else if (potencia > 3000) {
             throw new IllegalAccessException("La potencia debe ser menor o igual a 3000");
         }
         this.potencia = potencia;
