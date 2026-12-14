@@ -60,7 +60,10 @@ INSERT INTO tipo_producto (id_tipo, descripcion) VALUES
                                                      (3, 'Material de construcción');
 
 INSERT INTO proveedor (num_rut, dv_rut, nombre_razon_social, telefono, correo, direccion)
-VALUES (76123456, '7', 'Distribuidora Ferretera Sur SpA', 987654321, 'contacto@ferreterasur.cl', 'Av. Concha y Toro 1234, Puente Alto');
+VALUES
+    (76123456, '7', 'Distribuidora Ferretera Sur SpA', 987654321, 'contacto@ferreterasur.cl', 'Av. Concha y Toro 1234, Puente Alto'),
+    (77482910, '5', 'Importadora Herramientas Andes Ltda.', 954321876, 'ventas@herramientasandes.cl', 'Av. Vicuña Mackenna 4580, La Florida'),
+    (78910234, 'K', 'Materiales y Áridos Cordillera SpA', 961234987, 'contacto@aridoscordillera.cl', 'Camino El Volcán 2190, Puente Alto');
 
 INSERT INTO producto (
     id_tipo, id_proveedor, codigo, nombre, marca, precio_compra, stock, estado,
@@ -68,5 +71,5 @@ INSERT INTO producto (
 )
 VALUES
     (1, 1, 'FER-HEE-0001', 'Taladro Percutor', 'Bosch', 85000.00, 10, 'REGISTRADO', 800, 220, NULL, NULL, NULL, NULL),
-    (2, 1, 'FER-HMA-0002', 'Martillo Carpintero', 'Stanley', 12000.00, 25, 'DISPONIBLE', NULL, NULL, 'Acero', 'Madera', NULL, NULL),
-    (3, 1, 'FER-MCO-0003', 'Cemento Especial', 'Polpaico', 6500.00, 80, 'SUSPENDIDO', NULL, NULL, NULL, NULL, 'Saco', 25.00);
+    (2, 1, 'FER-HMA-0001', 'Martillo Carpintero', 'Stanley', 12000.00, 25, 'DISPONIBLE', NULL, NULL, 'Acero', 'Madera', NULL, NULL),
+    (3, 1, 'FER-MCO-0001', 'Cemento Especial', 'Polpaico', 6500.00, 80, 'SUSPENDIDO', NULL, NULL, NULL, NULL, 'Saco', 25.00);
